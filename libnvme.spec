@@ -3,11 +3,15 @@
 
 Name:    libnvme
 Summary: Linux-native nvme device management library
-Version: 1.0~rc6
+Version: 1.0~rc7
 Release: 1%{?dist}
 License: LGPLv2+
 URL:     https://github.com/linux-nvme/libnvme
 Source0: %{url}/archive/v%{version_no_tilde}/%{name}-%{version_no_tilde}.tar.gz
+
+# backport from upstream
+Patch1:  nvme_scan_ctrl_1.patch
+Patch2:  nvme_scan_ctrl_2.patch
 
 BuildRequires: gcc gcc-c++
 BuildRequires: swig
@@ -41,12 +45,14 @@ BuildRequires: python3-sphinx_rtd_theme
 %description doc
 This package contains the reference manual for %{name}.
 
-%package -n python3-nvme
+%package -n python3-libnvme
 Summary:  Python3 bindings for libnvme
 Requires: %{name}%{?_isa} = %{version}-%{release}
-%{?python_provide:%python_provide python3-nvme}
+Provides:  python3-nvme = %{version}-%{release}
+Obsoletes: python3-nvme < 1.0~rc7
+%{?python_provide:%python_provide python3-libnvme}
 
-%description -n python3-nvme
+%description -n python3-libnvme
 This package contains Python bindings for libnvme.
 
 %prep
@@ -81,11 +87,15 @@ rm -rf %{buildroot}%{_pkgdocdir}/nvme
 %doc %{_pkgdocdir}
 %{_mandir}/man2/*.2*
 
-%files -n python3-nvme
+%files -n python3-libnvme
 %dir %{python3_sitearch}/libnvme
 %{python3_sitearch}/libnvme/*
 
 %changelog
+* Wed Mar 23 2022 Tomas Bzatek <tbzatek@redhat.com> - 1.0~rc7-1
+- Upstream v1.0 Release Candidate 7
+- Renamed python3-nvme subpackage to python3-libnvme
+
 * Mon Mar 14 2022 Tomas Bzatek <tbzatek@redhat.com> - 1.0~rc6-1
 - Upstream v1.0 Release Candidate 6
 
