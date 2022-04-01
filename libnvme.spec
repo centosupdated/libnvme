@@ -3,15 +3,11 @@
 
 Name:    libnvme
 Summary: Linux-native nvme device management library
-Version: 1.0~rc7
+Version: 1.0~rc8
 Release: 1%{?dist}
 License: LGPLv2+
 URL:     https://github.com/linux-nvme/libnvme
 Source0: %{url}/archive/v%{version_no_tilde}/%{name}-%{version_no_tilde}.tar.gz
-
-# backport from upstream
-Patch1:  nvme_scan_ctrl_1.patch
-Patch2:  nvme_scan_ctrl_2.patch
 
 BuildRequires: gcc gcc-c++
 BuildRequires: swig
@@ -92,6 +88,9 @@ rm -rf %{buildroot}%{_pkgdocdir}/nvme
 %{python3_sitearch}/libnvme/*
 
 %changelog
+* Fri Apr 01 2022 Tomas Bzatek <tbzatek@redhat.com> - 1.0~rc8-1
+- Upstream v1.0 Release Candidate 8
+
 * Wed Mar 23 2022 Tomas Bzatek <tbzatek@redhat.com> - 1.0~rc7-1
 - Upstream v1.0 Release Candidate 7
 - Renamed python3-nvme subpackage to python3-libnvme
