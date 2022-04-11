@@ -3,7 +3,7 @@
 
 Name:    libnvme
 Summary: Linux-native nvme device management library
-Version: 1.0~rc8
+Version: 1.0
 Release: 1%{?dist}
 License: LGPLv2+
 URL:     https://github.com/linux-nvme/libnvme
@@ -88,6 +88,9 @@ rm -rf %{buildroot}%{_pkgdocdir}/nvme
 %{python3_sitearch}/libnvme/*
 
 %changelog
+* Mon Apr 11 2022 Tomas Bzatek <tbzatek@redhat.com> - 1.0-1
+- Upstream v1.0 release
+
 * Fri Apr 01 2022 Tomas Bzatek <tbzatek@redhat.com> - 1.0~rc8-1
 - Upstream v1.0 Release Candidate 8
 
