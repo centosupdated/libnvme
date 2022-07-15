@@ -18,7 +18,7 @@ BuildRequires: libuuid-devel
 BuildRequires: json-c-devel >= 0.13
 BuildRequires: openssl-devel
 BuildRequires: systemd-devel > 219
-BuildRequires: kernel-devel >= 5.15
+BuildRequires: kernel-headers >= 5.15
 
 %description
 Provides type definitions for NVMe specification structures,
