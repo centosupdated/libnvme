@@ -3,8 +3,8 @@
 
 Name:    libnvme
 Summary: Linux-native nvme device management library
-Version: 1.0
-Release: 2%{?dist}
+Version: 1.1~rc0
+Release: 1%{?dist}
 License: LGPLv2+
 URL:     https://github.com/linux-nvme/libnvme
 Source0: %{url}/archive/v%{version_no_tilde}/%{name}-%{version_no_tilde}.tar.gz
@@ -17,6 +17,8 @@ BuildRequires: meson >= 0.47.0
 BuildRequires: libuuid-devel
 BuildRequires: json-c-devel >= 0.13
 BuildRequires: openssl-devel
+BuildRequires: systemd-devel > 219
+BuildRequires: kernel-devel >= 5.15
 
 %description
 Provides type definitions for NVMe specification structures,
@@ -64,17 +66,22 @@ This package contains Python bindings for libnvme.
 %{__install} -pm 644 doc/config-schema.json %{buildroot}%{_pkgdocdir}
 mv %{buildroot}%{_pkgdocdir}/nvme/html %{buildroot}%{_pkgdocdir}/html
 rm -rf %{buildroot}%{_pkgdocdir}/nvme
+mv %{buildroot}/usr/*.rst %{buildroot}%{_pkgdocdir}/
 
 %ldconfig_scriptlets
 
 %files
 %license COPYING ccan/licenses/*
 %{_libdir}/libnvme.so.1
-%{_libdir}/libnvme.so.1.0.0
+%{_libdir}/libnvme.so.1.1.0
+%{_libdir}/libnvme-mi.so.1
+%{_libdir}/libnvme-mi.so.1.1.0
 
 %files devel
 %{_libdir}/libnvme.so
+%{_libdir}/libnvme-mi.so
 %{_includedir}/libnvme.h
+%{_includedir}/libnvme-mi.h
 %dir %{_includedir}/nvme
 %{_includedir}/nvme/*.h
 %{_libdir}/pkgconfig/*.pc
@@ -88,6 +95,9 @@ rm -rf %{buildroot}%{_pkgdocdir}/nvme
 %{python3_sitearch}/libnvme/*
 
 %changelog
+* Fri Jul 15 2022 Tomas Bzatek <tbzatek@redhat.com> - 1.1~rc0-1
+- Upstream v1.1 Release Candidate 0
+
 * Mon Jun 13 2022 Python Maint <python-maint@redhat.com> - 1.0-2
 - Rebuilt for Python 3.11
 
