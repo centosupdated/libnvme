@@ -17,8 +17,10 @@ BuildRequires: meson >= 0.47.0
 BuildRequires: libuuid-devel
 BuildRequires: json-c-devel >= 0.13
 BuildRequires: openssl-devel
+%if (0%{?rhel} == 0)
 BuildRequires: systemd-devel > 219
 BuildRequires: kernel-headers >= 5.15
+%endif
 
 %description
 Provides type definitions for NVMe specification structures,
