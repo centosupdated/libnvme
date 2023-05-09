@@ -3,18 +3,18 @@
 
 Name:    libnvme
 Summary: Linux-native nvme device management library
-Version: 1.0
-Release: 5%{?dist}
+Version: 1.2
+Release: 2%{?dist}
 License: LGPLv2+
 URL:     https://github.com/linux-nvme/libnvme
 Source0: %{url}/archive/v%{version_no_tilde}/%{name}-%{version_no_tilde}.tar.gz
 
+Patch0: 0001-fabrics-Fix-bad-UUID-size-introduced-in-recent-UUID-.patch
+
 BuildRequires: gcc gcc-c++
 BuildRequires: swig
 BuildRequires: python3-devel
-
-BuildRequires: meson >= 0.47.0
-BuildRequires: libuuid-devel
+BuildRequires: meson >= 0.48.0
 BuildRequires: json-c-devel >= 0.13
 BuildRequires: openssl-devel
 
@@ -64,17 +64,22 @@ This package contains Python bindings for libnvme.
 %{__install} -pm 644 doc/config-schema.json %{buildroot}%{_pkgdocdir}
 mv %{buildroot}%{_pkgdocdir}/nvme/html %{buildroot}%{_pkgdocdir}/html
 rm -rf %{buildroot}%{_pkgdocdir}/nvme
+mv %{buildroot}/usr/*.rst %{buildroot}%{_pkgdocdir}/
 
 %ldconfig_scriptlets
 
 %files
 %license COPYING ccan/licenses/*
 %{_libdir}/libnvme.so.1
-%{_libdir}/libnvme.so.1.0.0
+%{_libdir}/libnvme.so.1.2.0
+%{_libdir}/libnvme-mi.so.1
+%{_libdir}/libnvme-mi.so.1.2.0
 
 %files devel
 %{_libdir}/libnvme.so
+%{_libdir}/libnvme-mi.so
 %{_includedir}/libnvme.h
+%{_includedir}/libnvme-mi.h
 %dir %{_includedir}/nvme
 %{_includedir}/nvme/*.h
 %{_libdir}/pkgconfig/*.pc
@@ -88,6 +93,15 @@ rm -rf %{buildroot}%{_pkgdocdir}/nvme
 %{python3_sitearch}/libnvme/*
 
 %changelog
+* Thu Jan 12 2023 John Meneghini <jmeneghi@redhat.com> - 1.2-2
+- Fix BZ2158264
+
+* Fri Nov 04 2022 Maurizio Lombardi <mlombard@redhat.com> - 1.2-1
+- Update to upstream version v1.2
+
+* Mon Sep 19 2022 Maurizio Lombardi <mlombard@redhat.com> - 1.1-1
+- Update to upstream version v1.1
+
 * Fri Jun 24 2022 Maurizio Lombardi <mlombard@redhat.com> - 1.0-5
 - Rebuild for RHEL9.1
 
